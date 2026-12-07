@@ -34,9 +34,9 @@
               "src/styles.css"],
             "server": "src/main.server.ts",
             "outputMode": "server",
-            "security": {
-              "allowedHosts": []
-            },
+          "security": {
+  "allowedHosts": ["e-commerce-omega-three-43.vercel.app", "*.vercel.app"]
+},
             "ssr": {
               "entry": "src/server.ts"
             }
