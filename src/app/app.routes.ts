@@ -1,3 +1,4 @@
+import { RenderMode } from '@angular/ssr';
 import { Routes } from '@angular/router';
 import { AllordersComponent } from './features/allorders/allorders.component';
 import { LoginComponent } from './features/login/login.component';
@@ -36,21 +37,6 @@ export const routes: Routes = [
     {path:'allorders' ,canActivate:[authGuard], component:AllordersComponent},
     {path:'reviews/:id' , component:ReviewsComponent},
     {path:'forgot-pass' , component:ForgotPassComponent},
-    { path: '**', redirectTo: 'home' }
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
+    
 
 ];
