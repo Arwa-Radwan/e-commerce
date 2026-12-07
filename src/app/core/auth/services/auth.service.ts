@@ -12,7 +12,9 @@ isLgeed = signal(false)
     }
 
 
-
+signUp(data: object): Observable<any> {
+  return this.httpClient.post(`${environment.baseUrl}api/v1/auth/signup`, data);
+}
 
     forgotPassword(data:any):Observable<any>{
     return this.httpClient.post(`${environment.baseUrl}api/v1/auth/forgotPasswords`, data)

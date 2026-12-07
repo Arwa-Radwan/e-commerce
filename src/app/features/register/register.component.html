@@ -182,15 +182,19 @@
         </label>
 
         <!-- Submit -->
-        <button type="submit"
-          class="w-full rounded-lg bg-[#0F3D3E] py-3.5 font-semibold text-[#D4AF37] shadow-md transition hover:bg-[#1E6B5C] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60">
-          {{ 'AUTH.CREATE_ACCOUNT' | translate }}
-        </button>
+       @if (errorMsg()) {
+  <p class="text-sm text-red-600">{{ errorMsg() }}</p>
+}
+
+<button type="submit" [disabled]="isLoading()"
+  class="w-full rounded-lg bg-[#0F3D3E] py-3.5 font-semibold text-[#D4AF37] shadow-md transition hover:bg-[#1E6B5C] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60 disabled:cursor-not-allowed disabled:opacity-60">
+  {{ 'AUTH.CREATE_ACCOUNT' | translate }}
+</button>
       </form>
 
       <div class="mt-6 border-t border-[#E5DFD0] pt-6 text-center text-sm text-[#1A1A1A]/80">
         {{ 'AUTH.ALREADY_ACCOUNT' | translate }}
-        <a href="/login" class="font-semibold text-[#1E6B5C] hover:underline">{{ 'AUTH.SIGN_IN' | translate }}</a>
+        <a routerLink="/login" class="font-semibold text-[#1E6B5C] hover:underline">{{ 'AUTH.SIGN_IN' | translate }}</a>
       </div>
 
       <p class="mt-4 flex items-center justify-center gap-2 text-xs text-[#1A1A1A]/60">

@@ -1,57 +1,66 @@
-import { Component, inject } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
-
+import { Component, inject, signal } from '@angular/core';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../../core/auth/services/auth.service';
 
 @Component({
-  imports: [ReactiveFormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, TranslatePipe, RouterLink],
   selector: 'app-register',
   styleUrl: './register.component.css',
   templateUrl: './register.component.html',
 })
 export class RegisterComponent {
-  private readonly fb = inject(FormBuilder)
-  private readonly router = inject(Router)
+  private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
+  private readonly toastr = inject(ToastrService);
+  private readonly translate = inject(TranslateService);
 
-registerForm = this.fb.group({
-  name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
-  email: ['', [Validators.required, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/)]],
-  password: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d).+$/)]],
-  rePassword: ['', Validators.required],
-  phone: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]]
-}, { validators: [this.checkPassword] })
+  isLoading = signal(false);
+  errorMsg = signal('');
 
-  submitRegister(){
-    if(this.registerForm.valid){
-      console.log(this.registerForm.value);
-      this.router.navigate(['/home'])
+  registerForm = this.fb.group({
+    name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
+    email: ['', [Validators.required, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/)]],
+    password: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d).+$/)]],
+    rePassword: ['', Validators.required],
+    phone: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+  }, { validators: [this.checkPassword] });
+
+  submitRegister(): void {
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
     }
-    else{
-      this.registerForm.markAllAsTouched()
-    }
+
+    this.isLoading.set(true);
+    this.errorMsg.set('');
+
+    this.authService.signUp(this.registerForm.value).subscribe({
+      next: (res) => {
+        this.isLoading.set(false);
+        if (res.message === 'success') {
+          this.toastr.success(res.message, 'Kenz');
+          this.router.navigate(['/login']);
+        }
+      },
+      error: (err) => {
+        this.isLoading.set(false);
+        this.errorMsg.set(err.error?.message || this.translate.instant('COMMON.GENERIC_ERROR'));
+      },
+    });
   }
 
-  checkPassword(group: AbstractControl): object| null{
-    let password = group.get('password')?.value
-    let rePassword = group.get('rePassword')?.value
-
-    if(password !== rePassword && group.get('rePassword')?.touched){
-      group.get('rePassword')?.setErrors({mismatch:true})
-      return {mismatch:true}
-    }
-else{
-      return null
-
-}
+  checkPassword(group: AbstractControl): ValidationErrors | null {
+    const password = group.get('password')?.value;
+    const rePassword = group.get('rePassword')?.value;
+    return password === rePassword ? null : { mismatch: true };
   }
 
-  toggleEye(passwordElement: any) {
-  if (passwordElement.type == 'password') {
-    passwordElement.type = 'text'
-  } else {
-    passwordElement.type = 'password'
+  toggleEye(input: HTMLInputElement): void {
+    input.type = input.type === 'password' ? 'text' : 'password';
   }
-}
 }
 
