@@ -1,4 +1,10 @@
 {
+  "NOT_FOUND": {
+  "TITLE": "Page not found",
+  "MESSAGE": "The page you are looking for doesn't exist or has been moved.",
+  "BACK_HOME": "Back to Home",
+  "BROWSE": "Browse Products"
+},
   "NAV": {
     "SEARCH": "Search",
     "SEARCH_PLACEHOLDER": "Search for products, brands and more...",

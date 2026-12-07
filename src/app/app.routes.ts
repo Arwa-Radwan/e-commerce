@@ -17,6 +17,7 @@ import { ReviewsComponent } from './features/reviews/reviews.component';
 import { authGuard } from './core/auth/guard/auth-guard';
 import { ForgotPassComponent } from './features/forgot-pass/forgot-pass.component';
 import { SubCategoryComponent } from './features/sub-category/sub-category.component';
+import { NotfoundComponent } from './features/notfound/notfound.component';
 
 export const routes: Routes = [
     // {path:'allorders' , component:AllordersComponent},
@@ -37,6 +38,6 @@ export const routes: Routes = [
     {path:'allorders' ,canActivate:[authGuard], component:AllordersComponent},
     {path:'reviews/:id' , component:ReviewsComponent},
     {path:'forgot-pass' , component:ForgotPassComponent},
-    
+    { path: '**', component: NotfoundComponent },
 
 ];
