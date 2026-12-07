@@ -70,20 +70,20 @@ export class CheckoutComponent implements OnInit {
     return { shippingAddress: { details, city, phone } };
   }
 
-  submitVisa(): void {
-    this.cartService.createVisaOrder(this.cartId(), this.getPayload()).subscribe({
-      next: (res) => {
-        console.log(res);
-        if (res.session?.url) {
-          window.location.href = res.session.url;
-        }
-      },
-      error: (err) => {
-        console.log(err);
-        this.toastrService.error(err.error?.message || this.translate.instant('COMMON.GENERIC_ERROR'));
-      },
-    });
-  }
+submitVisa(): void {
+  this.cartService.createVisaOrder(this.cartId(), this.getPayload()).subscribe({
+    next: (res) => {
+      console.log(res);
+      if (res.status === 'success') {
+        window.location.href = res.session.url;
+      }
+    },
+    error: (err) => {
+      console.log(err);
+      this.toastrService.error(err.error?.message || this.translate.instant('COMMON.GENERIC_ERROR'));
+    },
+  });
+}
 
   submitCash(): void {
     this.cartService.createCashOrder(this.cartId(), this.getPayload()).subscribe({
