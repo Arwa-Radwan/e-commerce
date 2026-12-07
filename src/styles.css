@@ -1,0 +1,77 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@import 'ngx-toastr/toastr';
+@import 'tailwindcss';
+
+html[dir="rtl"] body {
+  font-family: 'Cairo', sans-serif;
+}
+
+html[dir="rtl"] :is(h1, h2, h3, h4) {
+  font-family: 'Cairo', sans-serif;
+}
+
+html[dir="rtl"] swiper-container::part(button-prev),
+html[dir="rtl"] swiper-container::part(button-next) {
+  rotate: 180deg;
+}
+
+
+
+@utility container{
+  margin: auto;
+}
+@keyframes kenz-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes kenz-in-left {
+  from { opacity: 0; transform: translateX(-120px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kenz-in-right {
+  from { opacity: 0; transform: translateX(120px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@supports (animation-timeline: view()) {
+  .kenz-from-left {
+    animation: kenz-in-left linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  .kenz-from-right {
+    animation: kenz-in-right linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  html[dir="rtl"] .kenz-from-left {
+    animation-name: kenz-in-right;
+  }
+
+  html[dir="rtl"] .kenz-from-right {
+    animation-name: kenz-in-left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenz-from-left,
+  .kenz-from-right {
+    animation: none !important;
+  }
+}
+
+.ngx-pagination .current {
+    font-size: 1.125rem;
+    background: #0F3D3E !important;
+    color: #D4AF37 !important;
+    border-radius: 8px;
+    
+}

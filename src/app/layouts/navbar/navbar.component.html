@@ -1,0 +1,72 @@
+<header class="sticky top-0 z-50 border-b border-[#D4AF37]/30 bg-[#0F3D3E] shadow-lg">
+  <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 lg:gap-8 lg:px-6">
+
+    <!-- Logo -->
+    <a routerLink="/aboutUs" class="flex shrink-0 flex-col items-center leading-none">
+      <span class="font-['Playfair_Display'] text-3xl font-semibold tracking-[0.15em] text-[#D4AF37]">Kenz</span>
+      <span lang="ar" class="font-['Amiri'] text-sm font-bold text-[#D4AF37]">كنز</span>
+    </a>
+
+    <!-- Search -->
+    <form class="relative hidden flex-1 md:block" role="search">
+      <label for="kenz-search" class="sr-only">{{ 'NAV.SEARCH' | translate }}</label>
+      <input id="kenz-search" type="search" [placeholder]="'NAV.SEARCH_PLACEHOLDER' | translate"
+        class="w-full rounded-full border border-transparent bg-[#FAF6EC] py-3 ps-5 pe-14 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/60 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50">
+      <button type="submit" [attr.aria-label]="'NAV.SEARCH' | translate"
+        class="absolute end-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[#D4AF37] text-[#0F3D3E] transition hover:bg-[#E2C25A]">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+
+    <!-- Links -->
+    <nav class="hidden items-center gap-6 text-[#FAF6EC] lg:flex" [attr.aria-label]="'NAV.MAIN' | translate">
+      <a routerLink="/home" class="font-medium transition hover:text-[#D4AF37]">{{ 'NAV.HOME' | translate }}</a>
+      <a routerLink="/shop" class="font-medium transition hover:text-[#D4AF37]">{{ 'NAV.SHOP' | translate }}</a>
+      <a routerLink="/categories" class="font-medium transition hover:text-[#D4AF37]">{{ 'NAV.CATEGORIES' | translate }}</a>
+      <a routerLink="/brands" class="font-medium transition hover:text-[#D4AF37]">{{ 'NAV.BRANDS' | translate }}</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="ms-auto flex items-center gap-3 md:ms-0">
+      <button type="button" (click)="translation.toggleLanguage()" [attr.aria-label]="'NAV.TOGGLE_LANGUAGE' | translate"
+        class="relative h-8 w-[3.75rem] rounded-full border-2 border-[#D4AF37] bg-[#0F3D3E] transition hover:bg-[#1E6B5C]">
+        <span class="absolute top-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-[#0F3D3E] shadow transition-all duration-300"
+          [class.start-0.5]="translation.currentLang() === 'en'" [class.end-0.5]="translation.currentLang() === 'ar'">{{ translation.currentLang() === 'en' ? 'EN' : 'AR' }}</span>
+      </button>
+     @if (isLgeed()) {
+       <a routerLink="/wishlist" [attr.aria-label]="'NAV.WISHLIST' | translate"
+        class="relative flex h-10 w-10 items-center justify-center rounded-full text-[#FAF6EC] transition hover:bg-white/10 hover:text-[#D4AF37]">
+        <i class="fa-regular fa-heart text-xl"></i>
+        <span class="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D4AF37] px-1 text-xs font-bold text-[#0F3D3E]">{{numOfWishList()}}</span>
+
+      </a>
+
+      <a routerLink="/cart" [attr.aria-label]="'NAV.CART' | translate"
+        class="relative flex h-10 w-10 items-center justify-center rounded-full text-[#FAF6EC] transition hover:bg-white/10 hover:text-[#D4AF37]">
+        <i class="fa-solid fa-cart-shopping text-xl"></i>
+        <span class="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D4AF37] px-1 text-xs font-bold text-[#0F3D3E]">{{numOfCartItems()}}</span>
+      </a>
+     }
+
+     @if (!isLgeed()) {
+       <a routerLink="/login"
+        class="hidden items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-2.5 font-semibold text-[#0F3D3E] transition hover:bg-[#E2C25A] sm:flex">
+        <i class="fa-regular fa-user"></i> {{ 'NAV.SIGN_IN' | translate }}
+      </a>
+     }
+
+     @else {
+       <a routerLink="/login" (click)="logOut()"
+        class="hidden items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-2.5 font-semibold text-[#0F3D3E] transition hover:bg-[#E2C25A] sm:flex">
+        <i class="fa-regular fa-user"></i> {{ 'NAV.SIGN_OUT' | translate }}
+      </a>
+     }
+
+      <!-- Mobile menu button -->
+      <button type="button" [attr.aria-label]="'NAV.OPEN_MENU' | translate"
+        class="flex h-10 w-10 items-center justify-center rounded-full text-[#FAF6EC] hover:bg-white/10 lg:hidden">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+  </div>
+</header>

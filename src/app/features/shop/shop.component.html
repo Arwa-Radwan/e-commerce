@@ -1,0 +1,100 @@
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-br from-[#0F3D3E] via-[#14504F] to-[#1E6B5C]">
+  <span class="pointer-events-none absolute -end-16 -top-16 h-64 w-64 rounded-full bg-[#D4AF37]/10"></span>
+  <span class="pointer-events-none absolute -bottom-20 start-1/3 h-56 w-56 rounded-full bg-[#D4AF37]/10"></span>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-14 lg:px-6 lg:py-20">
+
+    <nav [attr.aria-label]="'COMMON.BREADCRUMB' | translate" class="flex items-center gap-2 text-sm text-[#FAF6EC]/80">
+      <a routerLink="/home" class="transition hover:text-[#D4AF37]">{{ 'COMMON.HOME' | translate }}</a>
+      <span>/</span>
+      <span class="font-medium text-[#D4AF37]">{{ 'SHOP.ALL_PRODUCTS' | translate }}</span>
+    </nav>
+
+    <div class="mt-6 flex items-center gap-5">
+      <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#D4AF37]/40 bg-white/10 text-3xl text-[#D4AF37]">
+        <i class="fa-solid fa-box-open"></i>
+      </span>
+      <div>
+        <h1 class="font-['Playfair_Display'] text-4xl font-semibold text-[#FAF6EC] md:text-5xl">{{ 'SHOP.ALL_PRODUCTS' | translate }}</h1>
+        <p class="mt-1 text-[#FAF6EC]/80 md:text-lg">{{ 'SHOP.DESCRIPTION' | translate }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-6">
+
+  <p class="text-sm text-[#1A1A1A]/60">{{ 'SHOP.SHOWING_PRODUCTS' | translate: { count: productCard().length } }}</p>
+
+  <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+    @for (productCard of productCard()| paginate: { id: 'productsPagination',
+                                                      itemsPerPage: pageNumber(),
+                                                      currentPage:     currentPage() ,
+                                                      totalItems: totalItems() }; track productCard.id) {
+      <article class="relative flex flex-col overflow-hidden rounded-2xl border border-[#E5DFD0] bg-white shadow-sm">
+
+        <!-- Image -->
+        <a [routerLink]="['/product-details', productCard.id]" class="block aspect-[4/5] overflow-hidden bg-[#FAF6EC]">
+          <img [src]="productCard.imageCover" [alt]="productCard.title" class="h-full w-full object-cover">
+        </a>
+
+        <!-- Side icons -->
+        <div class="absolute end-4 top-4 z-10 flex flex-col gap-2.5">
+          <button (click)="addProductToWishlist(productCard.id)" type="button" [attr.aria-label]="'COMMON.ADD_TO_WISHLIST' | translate" [disabled]="!islogged()"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5DFD0] bg-white text-[#1A1A1A]/60 shadow-sm hover:bg-[rgb(15,61,62)] hover:text-[#D4AF37]">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <button type="button" [attr.aria-label]="'COMMON.COMPARE' | translate"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5DFD0] bg-white text-[#1A1A1A]/60 shadow-sm hover:bg-[#0F3D3E] hover:text-[#D4AF37]">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+          <button [routerLink]="['/product-details', productCard.id]" type="button" [attr.aria-label]="'COMMON.QUICK_VIEW' | translate"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5DFD0] bg-white text-[#1A1A1A]/60 shadow-sm hover:bg-[#0F3D3E] hover:text-[#D4AF37]">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <!-- Info -->
+        <div class="flex flex-1 flex-col gap-1.5 p-5">
+          <span class="text-sm text-[#1A1A1A]/50">{{ productCard.category.name }}</span>
+          <h3 class="line-clamp-1 text-lg font-semibold text-[#1A1A1A]">{{ productCard.title }}</h3>
+
+          <div class="flex items-center gap-2 text-sm">
+            <span class="flex gap-0.5 text-[#D4AF37]">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                @if (productCard.ratingsAverage >= star) {
+                  <i class="fa-solid fa-star"></i>
+                } @else if (productCard.ratingsAverage >= star - 0.5) {
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                } @else {
+                  <i class="fa-regular fa-star"></i>
+                }
+              }
+            </span>
+            <span class="text-[#1A1A1A]/60">{{ productCard.ratingsAverage }} ({{ productCard.ratingsQuantity }})</span>
+          </div>
+
+          <div class="mt-auto flex items-center justify-between pt-4">
+            <span class="text-xl font-bold text-[#1A1A1A]">{{ productCard.price }} {{ 'COMMON.CURRENCY_EGP' | translate }}</span>
+            <button (click)="addProductToCart(productCard.id)" type="button" [attr.aria-label]="'COMMON.ADD_TO_CART' | translate" [disabled]="!islogged()"
+              class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#0F3D3E] text-[#D4AF37] hover:bg-[#1E6B5C]">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+    }
+
+  </div>
+
+<div class="flex justify-center mt-10">
+    <pagination-controls  id="productsPagination"
+                      (pageChange)="pageChanged($event)"
+                      
+ ></pagination-controls>
+</div>
+
+</section>

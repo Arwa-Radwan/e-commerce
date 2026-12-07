@@ -1,0 +1,203 @@
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-6">
+
+  <!-- Breadcrumb -->
+  <nav [attr.aria-label]="'COMMON.BREADCRUMB' | translate" class="flex items-center gap-2 text-sm text-[#1A1A1A]/60">
+    <a routerLink="/home" class="hover:text-[#0F3D3E]">{{ 'COMMON.HOME' | translate }}</a>
+    <span>/</span>
+    <a routerLink="/cart" class="hover:text-[#0F3D3E]">{{ 'COMMON.SHOPPING_CART' | translate }}</a>
+    <span>/</span>
+    <span class="font-medium text-[#1A1A1A]">{{ 'CHECKOUT.TITLE' | translate }}</span>
+  </nav>
+
+  <!-- Title -->
+  <div class="mt-5 flex items-center gap-4">
+    <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F3D3E] text-2xl text-[#D4AF37]">
+      <i class="fa-solid fa-credit-card"></i>
+    </span>
+    <div>
+      <h1 class="font-['Playfair_Display'] text-4xl font-semibold text-[#1A1A1A]">{{ 'CHECKOUT.TITLE' | translate }}</h1>
+      <p class="text-sm text-[#1A1A1A]/60">{{ 'CHECKOUT.SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
+
+    <!-- ========== Left ========== -->
+    <form [formGroup]="checkoutForm" class="space-y-6" novalidate>
+
+      <!-- {{ 'COMMON.SHIPPING' | translate }} details -->
+      <div class="rounded-2xl border border-[#E5DFD0] bg-white p-6 shadow-sm md:p-8">
+        <h2 class="flex items-center gap-3 text-xl font-semibold text-[#1A1A1A]">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#0F3D3E] text-sm text-[#D4AF37]">1</span>
+          {{ 'CHECKOUT.SHIPPING_DETAILS' | translate }}
+        </h2>
+
+        <div class="mt-6 space-y-5">
+
+          <!-- Details -->
+          <div>
+            <label for="details" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'CHECKOUT.ADDRESS_DETAILS' | translate }}</label>
+            <div class="relative">
+              <i class="fa-solid fa-location-dot absolute start-4 top-4 text-[#1A1A1A]/50"></i>
+              <textarea formControlName="details" id="details" rows="3" [placeholder]="'CHECKOUT.ADDRESS_PLACEHOLDER' | translate"
+                class="w-full resize-none rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500"></textarea>
+            </div>
+            @if (checkoutForm.get('details')?.invalid && checkoutForm.get('details')?.touched) {
+              <div>
+                @if (checkoutForm.get('details')?.hasError('required')) {
+                  <p class="mt-1 text-xs text-red-600">{{ 'CHECKOUT.ADDRESS_REQUIRED' | translate }}</p>
+                } @else if (checkoutForm.get('details')?.hasError('minlength')) {
+                  <p class="mt-1 text-xs text-red-600">{{ 'CHECKOUT.ADDRESS_MIN_LENGTH' | translate }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+
+            <!-- City -->
+            <div>
+              <label for="city" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'CHECKOUT.CITY' | translate }}</label>
+              <div class="relative">
+                <i class="fa-solid fa-city absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+                <input formControlName="city" id="city" type="text" [placeholder]="'CHECKOUT.CITY_PLACEHOLDER' | translate"
+                  class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+              </div>
+              @if (checkoutForm.get('city')?.invalid && checkoutForm.get('city')?.touched) {
+                <div>
+                  @if (checkoutForm.get('city')?.hasError('required')) {
+                    <p class="mt-1 text-xs text-red-600">{{ 'CHECKOUT.CITY_REQUIRED' | translate }}</p>
+                  } @else if (checkoutForm.get('city')?.hasError('minlength')) {
+                    <p class="mt-1 text-xs text-red-600">{{ 'CHECKOUT.CITY_MIN_LENGTH' | translate }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label for="phone" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'CHECKOUT.PHONE' | translate }}</label>
+              <div class="relative">
+                <i class="fa-solid fa-phone absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+                <input formControlName="phone" id="phone" type="tel" [placeholder]="'CHECKOUT.PHONE_PLACEHOLDER' | translate"
+                  class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+              </div>
+              @if (checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched) {
+                <div>
+                  @if (checkoutForm.get('phone')?.hasError('required')) {
+                    <p class="mt-1 text-xs text-red-600">{{ 'CHECKOUT.PHONE_REQUIRED' | translate }}</p>
+                  } @else if (checkoutForm.get('phone')?.hasError('pattern')) {
+                    <p class="mt-1 text-xs text-red-600">{{ 'CHECKOUT.PHONE_INVALID' | translate }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment method -->
+      <div class="rounded-2xl border border-[#E5DFD0] bg-white p-6 shadow-sm md:p-8">
+        <h2 class="flex items-center gap-3 text-xl font-semibold text-[#1A1A1A]">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#0F3D3E] text-sm text-[#D4AF37]">2</span>
+          {{ 'CHECKOUT.PAYMENT_METHOD' | translate }}
+        </h2>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+
+          <!-- Cash -->
+          <label class="group block cursor-pointer">
+            <input (change)="paymentMethod.set('cash')" type="radio" name="paymentMethod" value="cash" class="sr-only" checked>
+            <div class="flex items-center gap-4 rounded-2xl border border-[#E5DFD0] bg-white p-5 transition group-has-[:checked]:border-[#D4AF37] group-has-[:checked]:bg-[#FAF6EC] group-has-[:checked]:ring-2 group-has-[:checked]:ring-[#D4AF37]/30 group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-[#0F3D3E]">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0F3D3E] text-xl text-[#D4AF37]">
+                <i class="fa-solid fa-money-bill-wave"></i>
+              </span>
+              <div>
+                <p class="font-semibold text-[#1A1A1A]">{{ 'CHECKOUT.CASH_ON_DELIVERY' | translate }}</p>
+                <p class="text-xs text-[#1A1A1A]/60">{{ 'CHECKOUT.PAY_ON_DELIVERY' | translate }}</p>
+              </div>
+              <span class="ms-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#E5DFD0] text-[10px] text-transparent group-has-[:checked]:border-[#0F3D3E] group-has-[:checked]:bg-[#0F3D3E] group-has-[:checked]:text-[#D4AF37]">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            </div>
+          </label>
+
+          <!-- Card -->
+          <label class="group block cursor-pointer">
+            <input (change)="paymentMethod.set('card')" type="radio" name="paymentMethod" value="card" class="sr-only">
+            <div class="flex items-center gap-4 rounded-2xl border border-[#E5DFD0] bg-white p-5 transition group-has-[:checked]:border-[#D4AF37] group-has-[:checked]:bg-[#FAF6EC] group-has-[:checked]:ring-2 group-has-[:checked]:ring-[#D4AF37]/30 group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-[#0F3D3E]">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0F3D3E] text-xl text-[#D4AF37]">
+                <i class="fa-solid fa-credit-card"></i>
+              </span>
+              <div>
+                <p class="font-semibold text-[#1A1A1A]">{{ 'CHECKOUT.PAY_BY_CARD' | translate }}</p>
+                <p class="flex items-center gap-2 text-xs text-[#1A1A1A]/60">
+                  Visa / Mastercard
+                  <i class="fa-brands fa-cc-visa text-base text-[#0F3D3E]"></i>
+                  <i class="fa-brands fa-cc-mastercard text-base text-[#0F3D3E]"></i>
+                </p>
+              </div>
+              <span class="ms-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#E5DFD0] text-[10px] text-transparent group-has-[:checked]:border-[#0F3D3E] group-has-[:checked]:bg-[#0F3D3E] group-has-[:checked]:text-[#D4AF37]">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            </div>
+          </label>
+
+        </div>
+
+        <p class="mt-4 flex items-center gap-2 text-xs text-[#1A1A1A]/60">
+          <i class="fa-solid fa-shield-halved text-[#D4AF37]"></i>
+          {{ 'CHECKOUT.CARD_SECURITY' | translate }}
+        </p>
+      </div>
+
+      <a routerLink="/cart" class="inline-flex items-center gap-2 font-medium text-[#1E6B5C] hover:text-[#0F3D3E]">
+        <i class="fa-solid fa-arrow-left rtl:rotate-180 text-sm"></i> {{ 'CHECKOUT.BACK_TO_CART' | translate }}
+      </a>
+
+    </form>
+
+    <!-- ========== Right: Order summary ========== -->
+    <aside class="h-fit overflow-hidden rounded-2xl border border-[#E5DFD0] bg-white shadow-sm lg:sticky lg:top-24">
+      <div class="bg-[#0F3D3E] px-6 py-5">
+        <h2 class="font-['Playfair_Display'] text-2xl font-semibold text-[#D4AF37]">{{ 'COMMON.ORDER_SUMMARY' | translate }}</h2>
+      </div>
+
+      <div class="p-6">
+        <div class="space-y-4 text-[#1A1A1A]/80">
+          <div class="flex items-center justify-between">
+            <span>{{ 'COMMON.SUBTOTAL' | translate }}</span>
+            <span class="font-medium text-[#1A1A1A]">{{ cartData().totalCartPrice }} {{ 'COMMON.CURRENCY_EGP' | translate }}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>{{ 'COMMON.SHIPPING' | translate }}</span>
+              @if (shippingPrice() === 0) {
+    <span class="font-medium text-[#1E6B5C]">{{ 'COMMON.FREE' | translate }}</span>
+  } @else {
+    <span class="font-medium text-[#1A1A1A]">{{ shippingPrice() }} {{ 'COMMON.CURRENCY_EGP' | translate }}</span>
+  }
+          </div>
+        </div>
+
+        <div class="my-5 border-t border-[#E5DFD0]"></div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-2xl font-bold text-[#0F3D3E]">{{ total() }} {{ 'COMMON.CURRENCY_EGP' | translate }}</span>
+        </div>
+
+        <button type="button" (click)="placeOrder()"
+          class="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F3D3E] py-4 font-semibold text-[#D4AF37] shadow-md hover:bg-[#1E6B5C]">
+          <i class="fa-solid fa-lock"></i> {{ (paymentMethod() === 'card' ? 'CHECKOUT.PROCEED_PAYMENT' : 'CHECKOUT.PLACE_ORDER') | translate }}
+        </button>
+
+        <ul class="mt-6 space-y-2 border-t border-[#E5DFD0] pt-5 text-sm text-[#1A1A1A]/60">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> {{ 'CHECKOUT.SECURE_CHECKOUT' | translate }}</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> {{ 'CHECKOUT.EASY_RETURNS' | translate }}</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> {{ 'CHECKOUT.TRACK_ORDER' | translate }}</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</section>

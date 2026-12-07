@@ -1,0 +1,201 @@
+<section class="bg-[#FAF6EC] px-4 py-12 lg:py-16">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+
+    <!-- Left: brand panel -->
+    <div class="hidden flex-col items-center rounded-3xl bg-[#0F3D3E] px-10 py-14 text-center shadow-xl lg:flex">
+      <span class="flex h-20 w-20 items-center justify-center rounded-full border border-[#D4AF37]/60 text-3xl text-[#D4AF37]">
+        <i class="fa-regular fa-gem"></i>
+      </span>
+      <div class="mt-6 flex flex-col items-center leading-none">
+        <span class="font-['Playfair_Display'] text-6xl font-semibold tracking-[0.15em] text-[#D4AF37]">Kenz</span>
+        <span lang="ar" class="font-['Amiri'] text-2xl font-bold text-[#D4AF37]">كنز</span>
+      </div>
+      <div class="my-6 h-0.5 w-16 bg-[#D4AF37]"></div>
+      <h2 class="font-['Playfair_Display'] text-3xl font-semibold text-[#FAF6EC]">{{ 'AUTH.REGISTER_HERO_TITLE' | translate }}</h2>
+      <p class="mt-4 max-w-md text-[#FAF6EC]/80">
+        {{ 'AUTH.REGISTER_INTRO' | translate }}
+      </p>
+      <ul class="mt-8 space-y-4 text-start text-sm text-[#FAF6EC]/90">
+        <li class="flex items-center gap-3"><i class="fa-solid fa-heart w-5 text-[#D4AF37]"></i> {{ 'AUTH.SAVE_FAVORITES' | translate }}</li>
+        <li class="flex items-center gap-3"><i class="fa-solid fa-box w-5 text-[#D4AF37]"></i> {{ 'AUTH.TRACK_ORDERS' | translate }}</li>
+        <li class="flex items-center gap-3"><i class="fa-solid fa-bolt w-5 text-[#D4AF37]"></i> {{ 'AUTH.FASTER_CHECKOUT' | translate }}</li>
+      </ul>
+    </div>
+
+    <!-- Right: register card -->
+    <div class="rounded-3xl border border-[#D4AF37]/30 bg-white p-8 shadow-xl sm:p-10">
+      <div class="text-center">
+        <div class="inline-flex flex-col items-center leading-none">
+          <span class="font-['Playfair_Display'] text-3xl font-semibold tracking-[0.15em] text-[#0F3D3E]">Kenz</span>
+          <span lang="ar" class="font-['Amiri'] text-sm font-bold text-[#D4AF37]">كنز</span>
+        </div>
+        <h1 class="mt-4 text-2xl font-bold text-[#1A1A1A]">{{ 'AUTH.REGISTER_TITLE' | translate }}</h1>
+        <p class="mt-1 text-sm text-[#1A1A1A]/70">{{ 'AUTH.REGISTER_SUBTITLE' | translate }}</p>
+      </div>
+
+      <!-- Social -->
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        <button type="button" class="flex items-center justify-center gap-3 rounded-lg border border-[#E5DFD0] bg-white py-3 text-sm font-medium text-[#1A1A1A] transition hover:border-[#D4AF37] hover:bg-[#FAF6EC]">
+          <i class="fa-brands fa-google text-[#DB4437]"></i> {{ 'AUTH.GOOGLE' | translate }}
+        </button>
+        <button type="button" class="flex items-center justify-center gap-3 rounded-lg border border-[#E5DFD0] bg-white py-3 text-sm font-medium text-[#1A1A1A] transition hover:border-[#D4AF37] hover:bg-[#FAF6EC]">
+          <i class="fa-brands fa-facebook text-[#1877F2]"></i> {{ 'AUTH.FACEBOOK' | translate }}
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="my-6 flex items-center gap-4 text-xs uppercase text-[#1A1A1A]/60">
+        <span class="h-px flex-1 bg-[#E5DFD0]"></span>
+        {{ 'AUTH.OR_EMAIL' | translate }}
+        <span class="h-px flex-1 bg-[#E5DFD0]"></span>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="registerForm" (ngSubmit)="submitRegister()" class="space-y-5" novalidate>
+
+        <!-- Name -->
+        <div>
+          <label for="name" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.FULL_NAME' | translate }}</label>
+          <div class="relative">
+            <i class="fa-regular fa-user absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+            <input formControlName="name" id="name" type="text" [placeholder]="'AUTH.FULL_NAME_PLACEHOLDER' | translate"
+              class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+          </div>
+          @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+            <div>
+              @if (registerForm.get('name')?.hasError('required')) {
+                <p class="mt-1 text-xs text-red-600">{{ 'AUTH.NAME_REQUIRED' | translate }}</p>
+              }
+              @if (registerForm.get('name')?.hasError('minlength')) {
+                <p class="mt-1 text-xs text-red-600">{{ 'AUTH.NAME_MIN_LENGTH' | translate }}</p>
+              }
+              @if (registerForm.get('name')?.hasError('maxlength')) {
+                <p class="mt-1 text-xs text-red-600">{{ 'AUTH.NAME_MAX_LENGTH' | translate }}</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.EMAIL' | translate }}</label>
+          <div class="relative">
+            <i class="fa-regular fa-envelope absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+            <input formControlName="email" id="email" type="email" [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate"
+              class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+          </div>
+          @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+            <div>
+              @if (registerForm.get('email')?.hasError('required')) {
+                <p class="mt-1 text-xs text-red-600">{{ 'AUTH.EMAIL_REQUIRED' | translate }}</p>
+              }
+              @if (registerForm.get('email')?.hasError('email') || registerForm.get('email')?.hasError('pattern')) {
+                <p class="mt-1 text-xs text-red-600">{{ 'AUTH.EMAIL_INVALID' | translate }}</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label for="phone" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.PHONE' | translate }}</label>
+          <div class="relative">
+            <i class="fa-solid fa-phone absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+            <input formControlName="phone" id="phone" type="tel" [placeholder]="'AUTH.PHONE_PLACEHOLDER' | translate"
+              class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+          </div>
+          @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+            <div>
+              @if (registerForm.get('phone')?.hasError('required')) {
+                <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PHONE_REQUIRED' | translate }}</p>
+              }
+              @if (registerForm.get('phone')?.hasError('pattern')) {
+                <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PHONE_INVALID' | translate }}</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Password + Confirm -->
+       <div class="grid gap-5 sm:grid-cols-2">
+  <div>
+    <label for="password" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.PASSWORD' | translate }}</label>
+    <div class="relative">
+      <i class="fa-solid fa-lock absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+      <input #passwordInput formControlName="password" id="password" type="password" [placeholder]="'AUTH.PASSWORD_CREATE_PLACEHOLDER' | translate"
+        class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-12 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+      <button type="button" (click)="toggleEye(passwordInput)"
+        [attr.aria-label]="passwordInput.type === 'password' ? ('AUTH.SHOW_PASSWORD' | translate) : ('AUTH.HIDE_PASSWORD' | translate)"
+        class="absolute end-4 top-1/2 -translate-y-1/2 cursor-pointer text-[#1A1A1A]/60 hover:text-[#0F3D3E]">
+        <i class="fa-regular" [class.fa-eye-slash]="passwordInput.type === 'password'" [class.fa-eye]="passwordInput.type === 'text'"></i>
+      </button>
+    </div>
+    @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+      <div>
+        @if (registerForm.get('password')?.hasError('required')) {
+          <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PASSWORD_REQUIRED' | translate }}</p>
+        }
+        @if (registerForm.get('password')?.hasError('minlength')) {
+          <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PASSWORD_MIN_LENGTH' | translate }}</p>
+        }
+        @if (registerForm.get('password')?.hasError('pattern')) {
+          <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PASSWORD_PATTERN' | translate }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="confirm" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.CONFIRM_PASSWORD' | translate }}</label>
+    <div class="relative">
+      <i class="fa-solid fa-lock absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+      <input #confirmInput formControlName="rePassword" id="confirm" type="password" [placeholder]="'AUTH.CONFIRM_PASSWORD_PLACEHOLDER' | translate"
+        class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-12 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+      <button type="button" (click)="toggleEye(confirmInput)"
+        [attr.aria-label]="confirmInput.type === 'password' ? ('AUTH.SHOW_PASSWORD' | translate) : ('AUTH.HIDE_PASSWORD' | translate)"
+        class="absolute end-4 top-1/2 -translate-y-1/2 cursor-pointer text-[#1A1A1A]/60 hover:text-[#0F3D3E]">
+        <i class="fa-regular" [class.fa-eye-slash]="confirmInput.type === 'password'" [class.fa-eye]="confirmInput.type === 'text'"></i>
+      </button>
+    </div>
+    @if (registerForm.get('rePassword')?.touched) {
+      <div>
+        @if (registerForm.get('rePassword')?.hasError('required')) {
+          <p class="mt-1 text-xs text-red-600">{{ 'AUTH.CONFIRM_PASSWORD_REQUIRED' | translate }}</p>
+        }
+        @if (registerForm.hasError('mismatch')) {
+          <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PASSWORD_MISMATCH' | translate }}</p>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+        <!-- Terms -->
+        <label class="flex items-start gap-2 text-sm text-[#1A1A1A]/80">
+          <input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-[#E5DFD0] accent-[#0F3D3E]">
+          <span>
+            {{ 'AUTH.AGREE_TERMS' | translate }}
+            <a href="/terms" class="font-medium text-[#1E6B5C] hover:underline">{{ 'AUTH.TERMS' | translate }}</a>
+            {{ 'AUTH.AND' | translate }}
+            <a href="/privacy" class="font-medium text-[#1E6B5C] hover:underline">{{ 'AUTH.PRIVACY' | translate }}</a>
+          </span>
+        </label>
+
+        <!-- Submit -->
+        <button type="submit"
+          class="w-full rounded-lg bg-[#0F3D3E] py-3.5 font-semibold text-[#D4AF37] shadow-md transition hover:bg-[#1E6B5C] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60">
+          {{ 'AUTH.CREATE_ACCOUNT' | translate }}
+        </button>
+      </form>
+
+      <div class="mt-6 border-t border-[#E5DFD0] pt-6 text-center text-sm text-[#1A1A1A]/80">
+        {{ 'AUTH.ALREADY_ACCOUNT' | translate }}
+        <a href="/login" class="font-semibold text-[#1E6B5C] hover:underline">{{ 'AUTH.SIGN_IN' | translate }}</a>
+      </div>
+
+      <p class="mt-4 flex items-center justify-center gap-2 text-xs text-[#1A1A1A]/60">
+        <i class="fa-solid fa-lock text-[#D4AF37]"></i> {{ 'AUTH.SSL_SECURED' | translate }}
+      </p>
+    </div>
+  </div>
+</section>

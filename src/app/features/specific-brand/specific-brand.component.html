@@ -1,0 +1,146 @@
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-br from-[#0F3D3E] via-[#14504F] to-[#1E6B5C]">
+  <span class="pointer-events-none absolute -end-16 -top-16 h-64 w-64 rounded-full bg-[#D4AF37]/10"></span>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-12 lg:px-6 lg:py-16">
+
+    <nav [attr.aria-label]="'COMMON.BREADCRUMB' | translate" class="flex items-center gap-2 text-sm text-[#FAF6EC]/80">
+      <a routerLink="/home" class="transition hover:text-[#D4AF37]">{{ 'COMMON.HOME' | translate }}</a>
+      <span>/</span>
+      <a routerLink="/brands" class="transition hover:text-[#D4AF37]">{{ 'COMMON.BRANDS' | translate }}</a>
+      <span>/</span>
+      <span class="font-medium text-[#D4AF37]">{{ brand()?.name }}</span>
+    </nav>
+
+    <div class="mt-6 flex items-center gap-5">
+      <span class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white p-2">
+        <img [src]="brand()?.image" [alt]="brand()?.name" class="max-h-full max-w-full object-contain">
+      </span>
+      <div>
+        <h1 class="font-['Playfair_Display'] text-4xl font-semibold text-[#FAF6EC] md:text-5xl">{{ brand()?.name }}</h1>
+        <p class="mt-1 text-[#FAF6EC]/80 md:text-lg">{{ 'BRANDS.SHOP_BRAND' | translate: { name: brand()?.name } }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="mx-auto max-w-7xl px-4 py-10 lg:px-6">
+
+  <!-- Active filters -->
+  <div class="flex flex-wrap items-center gap-3">
+    <span routerLink="/shop" class="flex items-center gap-2 text-sm text-[#1A1A1A]/70">
+      <i class="fa-solid fa-filter text-[#0F3D3E]"></i> {{ 'BRANDS.ACTIVE_FILTERS' | translate }}
+    </span>
+
+    <span class="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#FAF6EC] px-4 py-1.5 text-sm font-medium text-[#0F3D3E]">
+      <i class="fa-solid fa-tag text-xs text-[#D4AF37]"></i>
+      {{ brand()?.name }}
+      <a routerLink="/brands" [attr.aria-label]="'BRANDS.REMOVE_FILTER' | translate" class="cursor-pointer text-[#0F3D3E]/60 hover:text-red-600">
+        <i class="fa-solid fa-xmark"></i>
+      </a>
+    </span>
+
+    <a routerLink="/shop" class="text-sm font-medium text-[#1E6B5C] underline hover:text-[#0F3D3E]">{{ 'BRANDS.CLEAR_ALL' | translate }}</a>
+  </div>
+
+  @if (isLoading()) {
+
+    <!-- Loading -->
+    <div class="flex flex-col items-center py-24 text-[#1A1A1A]/60">
+      <i class="fa-solid fa-circle-notch fa-spin text-3xl text-[#D4AF37]"></i>
+      <p class="mt-4 text-sm">{{ 'COMMON.LOADING_PRODUCTS' | translate }}</p>
+    </div>
+
+  } @else if (brandProduct().length === 0) {
+
+    <!-- Empty state -->
+    <div class="mx-auto flex max-w-lg flex-col items-center py-20 text-center">
+
+      <span class="flex h-28 w-28 items-center justify-center rounded-full bg-[#FAF6EC] text-4xl text-[#D4AF37]">
+        <i class="fa-solid fa-box-open"></i>
+      </span>
+
+      <h2 class="mt-8 font-['Playfair_Display'] text-3xl font-semibold text-[#1A1A1A]">{{ 'BRANDS.EMPTY_TITLE' | translate }}</h2>
+      <p class="mt-3 text-[#1A1A1A]/70">
+        {{ 'BRANDS.EMPTY_COPY' | translate: { name: brand()?.name } }}
+      </p>
+
+      <div class="mt-8 flex w-full flex-col gap-3 sm:flex-row">
+        <a routerLink="/brands"
+          class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F3D3E] py-3.5 font-semibold text-[#D4AF37] shadow-md hover:bg-[#1E6B5C]">
+          <i class="fa-solid fa-arrow-left rtl:rotate-180 text-sm"></i> {{ 'COMMON.BACK_TO_BRANDS' | translate }}
+        </a>
+        <a routerLink="/shop"
+          class="flex flex-1 items-center justify-center rounded-xl border border-[#E5DFD0] bg-white py-3.5 font-semibold text-[#1A1A1A] hover:border-[#D4AF37] hover:bg-[#FAF6EC]">
+          {{ 'COMMON.BROWSE_ALL_PRODUCTS' | translate }}
+        </a>
+      </div>
+    </div>
+
+  } @else {
+
+    <p class="mt-5 text-sm text-[#1A1A1A]/60">{{ 'BRANDS.SHOWING_PRODUCTS' | translate: { count: brandProduct().length } }}</p>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+      @for (product of brandProduct(); track product._id) {
+        <article class="relative flex flex-col overflow-hidden rounded-2xl border border-[#E5DFD0] bg-white shadow-sm">
+
+          <!-- Image -->
+          <a  class="block aspect-[4/5] overflow-hidden bg-[#FAF6EC]">
+            <img [src]="product.imageCover" [alt]="product.title" class="h-full w-full object-cover">
+          </a>
+
+          <!-- Side icons -->
+          <div   class="absolute end-4 top-4 z-10 flex flex-col gap-2.5">
+            <button type="button" [attr.aria-label]="'COMMON.ADD_TO_WISHLIST' | translate" (click)="addProductToWishlist(product._id)" [disabled]="!islogged()"
+              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5DFD0] bg-white text-[#1A1A1A]/60 shadow-sm hover:bg-[#0F3D3E] hover:text-[#D4AF37]">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <button type="button" [attr.aria-label]="'COMMON.COMPARE' | translate"
+              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5DFD0] bg-white text-[#1A1A1A]/60 shadow-sm hover:bg-[#0F3D3E] hover:text-[#D4AF37]">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+            <button  [routerLink]="['/product-details', product.id]" type="button" [attr.aria-label]="'COMMON.QUICK_VIEW' | translate"
+              class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5DFD0] bg-white text-[#1A1A1A]/60 shadow-sm hover:bg-[#0F3D3E] hover:text-[#D4AF37]">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+
+          <!-- Info -->
+          <div class="flex flex-1 flex-col gap-1.5 p-5">
+            <span class="text-sm text-[#1A1A1A]/50">{{ product.category.name }}</span>
+            <h3 class="line-clamp-2 text-lg font-semibold text-[#1A1A1A]">{{ product.title }}</h3>
+
+            <div class="flex items-center gap-2 text-sm">
+              <span class="flex gap-0.5 text-[#D4AF37]">
+                @for (star of [1, 2, 3, 4, 5]; track star) {
+                  @if (product.ratingsAverage >= star) {
+                    <i class="fa-solid fa-star"></i>
+                  } @else if (product.ratingsAverage >= star - 0.5) {
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                  } @else {
+                    <i class="fa-regular fa-star"></i>
+                  }
+                }
+              </span>
+              <span class="text-[#1A1A1A]/60">{{ product.ratingsAverage }} ({{ product.ratingsQuantity }})</span>
+            </div>
+
+            <div class="mt-auto flex items-center justify-between pt-4">
+              <span class="text-xl font-bold text-[#1A1A1A]">{{ product.price }} {{ 'COMMON.CURRENCY_EGP' | translate }}</span>
+              <button (click)="addProductToCart(product._id)" type="button" [attr.aria-label]="'COMMON.ADD_TO_CART' | translate" [disabled]="!islogged()"
+                class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#0F3D3E] text-[#D4AF37] hover:bg-[#1E6B5C]">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+
+    </div>
+
+  }
+
+</section>

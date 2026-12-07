@@ -1,0 +1,199 @@
+<section class="bg-[#FAF6EC] px-4 py-12 lg:py-16">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+
+    <!-- Left: brand panel -->
+    <div class="hidden flex-col items-center rounded-3xl bg-[#0F3D3E] px-10 py-14 text-center shadow-xl lg:flex">
+
+      <div class="relative mt-4 flex h-44 w-72 items-center justify-center">
+        <span class="absolute start-2 top-10 flex h-16 w-16 -rotate-12 items-center justify-center rounded-2xl bg-[#FAF6EC] text-2xl text-[#0F3D3E] shadow-lg">
+          <i class="fa-solid fa-envelope"></i>
+        </span>
+        <span class="relative z-10 flex h-28 w-28 items-center justify-center rounded-3xl bg-[#FAF6EC] shadow-xl">
+          <span class="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#D4AF37] text-4xl text-[#0F3D3E]">
+            <i class="fa-solid fa-lock"></i>
+          </span>
+        </span>
+        <span class="absolute end-2 top-14 flex h-16 w-16 rotate-12 items-center justify-center rounded-2xl bg-[#FAF6EC] text-2xl text-[#0F3D3E] shadow-lg">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+      </div>
+
+      <div class="mt-2 flex gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#D4AF37]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#D4AF37]/60"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#D4AF37]/30"></span>
+      </div>
+
+      <div class="my-6 h-0.5 w-16 bg-[#D4AF37]"></div>
+
+      <h2 class="font-['Playfair_Display'] text-3xl font-semibold text-[#FAF6EC]">{{ 'AUTH.RESET_HERO_TITLE' | translate }}</h2>
+      <p class="mt-4 max-w-md text-[#FAF6EC]/80">
+        {{ 'AUTH.RESET_INTRO' | translate }}
+      </p>
+
+      <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-[#FAF6EC]/90">
+        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-[#D4AF37]"></i> {{ 'AUTH.EMAIL_VERIFICATION' | translate }}</li>
+        <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-[#D4AF37]"></i> {{ 'AUTH.SECURE_RESET' | translate }}</li>
+        <li class="flex items-center gap-2"><i class="fa-solid fa-lock text-[#D4AF37]"></i> {{ 'AUTH.ENCRYPTED' | translate }}</li>
+      </ul>
+    </div>
+
+    <!-- Right: card -->
+    <div class="rounded-3xl border border-[#D4AF37]/30 bg-white p-8 shadow-xl sm:p-10">
+      <div class="text-center">
+        <div class="inline-flex flex-col items-center leading-none">
+          <span class="font-['Playfair_Display'] text-3xl font-semibold tracking-[0.15em] text-[#0F3D3E]">Kenz</span>
+          <span lang="ar" class="font-['Amiri'] text-sm font-bold text-[#D4AF37]">كنز</span>
+        </div>
+        @if (currentStep() == 1) {
+          <h1 class="mt-4 text-2xl font-bold text-[#1A1A1A]">{{ 'AUTH.FORGOT_PASSWORD' | translate }}</h1>
+          <p class="mt-1 text-sm text-[#1A1A1A]/70">{{ 'AUTH.FORGOT_SUBTITLE' | translate }}</p>
+        } @else if (currentStep() == 2) {
+          <h1 class="mt-4 text-2xl font-bold text-[#1A1A1A]">{{ 'AUTH.ENTER_RESET_CODE' | translate }}</h1>
+          <p class="mt-1 text-sm text-[#1A1A1A]/70">{{ 'AUTH.CODE_SENT' | translate }}</p>
+        } @else {
+          <h1 class="mt-4 text-2xl font-bold text-[#1A1A1A]">{{ 'AUTH.SET_NEW_PASSWORD' | translate }}</h1>
+          <p class="mt-1 text-sm text-[#1A1A1A]/70">{{ 'AUTH.NEW_PASSWORD_SUBTITLE' | translate }}</p>
+        }
+      </div>
+
+      <!-- Steps indicator -->
+      <div class="my-8 flex items-center justify-center">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full"
+          [class]="currentStep() == 1 ? 'bg-[#0F3D3E] text-[#D4AF37] ring-4 ring-[#D4AF37]/30' : 'bg-[#FAF6EC] text-[#1A1A1A]/40'">
+          <i class="fa-solid fa-envelope"></i>
+        </span>
+        <span class="h-px w-16 bg-[#E5DFD0]"></span>
+        <span class="flex h-11 w-11 items-center justify-center rounded-full"
+          [class]="currentStep() == 2 ? 'bg-[#0F3D3E] text-[#D4AF37] ring-4 ring-[#D4AF37]/30' : 'bg-[#FAF6EC] text-[#1A1A1A]/40'">
+          <i class="fa-solid fa-key"></i>
+        </span>
+        <span class="h-px w-16 bg-[#E5DFD0]"></span>
+        <span class="flex h-11 w-11 items-center justify-center rounded-full"
+          [class]="currentStep() == 3 ? 'bg-[#0F3D3E] text-[#D4AF37] ring-4 ring-[#D4AF37]/30' : 'bg-[#FAF6EC] text-[#1A1A1A]/40'">
+          <i class="fa-solid fa-lock"></i>
+        </span>
+      </div>
+
+      <!-- Step 1: email -->
+      @if (currentStep() == 1) {
+        <form [formGroup]="emailForm" (ngSubmit)="submitEmail()" class="space-y-5" novalidate>
+          <div>
+            <label for="email" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.EMAIL' | translate }}</label>
+            <div class="relative">
+              <i class="fa-solid fa-envelope absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+              <input formControlName="email" id="email" type="email" [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate"
+                class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+            </div>
+            @if (emailForm.get('email')?.invalid && emailForm.get('email')?.touched) {
+              <div>
+                @if (emailForm.get('email')?.hasError('required')) {
+                  <p class="mt-1 text-xs text-red-600">{{ 'AUTH.EMAIL_REQUIRED' | translate }}</p>
+                } @else {
+                  <p class="mt-1 text-xs text-red-600">{{ 'AUTH.EMAIL_INVALID' | translate }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <button type="submit" [disabled]="isLoading()"
+            class="w-full cursor-pointer rounded-lg bg-[#0F3D3E] py-3.5 font-semibold text-[#D4AF37] shadow-md transition hover:bg-[#1E6B5C] disabled:cursor-not-allowed disabled:opacity-60">
+            {{ 'AUTH.SEND_RESET_CODE' | translate }}
+          </button>
+        </form>
+      }
+
+      <!-- Step 2: otp -->
+      @if (currentStep() == 2) {
+        <form [formGroup]="otpForm" (ngSubmit)="submitOtp()" class="space-y-5" novalidate>
+          <div>
+            <label for="code" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.RESET_CODE' | translate }}</label>
+            <div class="relative">
+              <i class="fa-solid fa-key absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+              <input formControlName="resetCode" id="code" type="text" inputmode="numeric" [placeholder]="'AUTH.RESET_CODE_PLACEHOLDER' | translate"
+                class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-4 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+            </div>
+            @if (otpForm.get('resetCode')?.invalid && otpForm.get('resetCode')?.touched) {
+              <p class="mt-1 text-xs text-red-600">{{ 'AUTH.RESET_CODE_REQUIRED' | translate }}</p>
+            }
+          </div>
+
+          <button type="submit" class="w-full cursor-pointer rounded-lg bg-[#0F3D3E] py-3.5 font-semibold text-[#D4AF37] shadow-md transition hover:bg-[#1E6B5C] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60">
+            {{ 'AUTH.VERIFY_CODE' | translate }}
+          </button>
+        </form>
+      }
+
+      <!-- Step 3: new password -->
+      @if (currentStep() == 3) {
+        <form [formGroup]="resetForm" (ngSubmit)="submitNewPassword()" class="space-y-5" novalidate>
+
+          <div>
+            <label for="newPassword" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.NEW_PASSWORD' | translate }}</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+              <input #newPasswordInput formControlName="newPassword" id="newPassword" type="password" [placeholder]="'AUTH.NEW_PASSWORD_PLACEHOLDER' | translate"
+                class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-12 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+              <button type="button" (click)="toggleEye(newPasswordInput)"
+                [attr.aria-label]="newPasswordInput.type == 'password' ? ('AUTH.SHOW_PASSWORD' | translate) : ('AUTH.HIDE_PASSWORD' | translate)"
+                class="absolute end-4 top-1/2 -translate-y-1/2 cursor-pointer text-[#1A1A1A]/60 hover:text-[#0F3D3E]">
+                <i [class]="newPasswordInput.type == 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'"></i>
+              </button>
+            </div>
+            @if (resetForm.get('newPassword')?.invalid && resetForm.get('newPassword')?.touched) {
+              <div>
+                @if (resetForm.get('newPassword')?.hasError('required')) {
+                  <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PASSWORD_REQUIRED' | translate }}</p>
+                } @else if (resetForm.get('newPassword')?.hasError('minlength')) {
+                  <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PASSWORD_MIN_LENGTH' | translate }}</p>
+                } @else if (resetForm.get('newPassword')?.hasError('pattern')) {
+                  <p class="mt-1 text-xs text-red-600">{{ 'AUTH.PASSWORD_PATTERN' | translate }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <div>
+            <label for="confirmPassword" class="mb-2 block text-sm font-semibold text-[#1A1A1A]">{{ 'AUTH.CONFIRM_NEW_PASSWORD' | translate }}</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute start-4 top-1/2 -translate-y-1/2 text-[#1A1A1A]/50"></i>
+              <input #confirmPasswordInput formControlName="rePassword" id="confirmPassword" type="password" [placeholder]="'AUTH.CONFIRM_NEW_PASSWORD_PLACEHOLDER' | translate"
+                class="w-full rounded-lg border border-[#E5DFD0] bg-[#FAF6EC]/40 py-3 ps-11 pe-12 text-sm text-[#1A1A1A] placeholder:text-[#1A1A1A]/50 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40 [&.ng-touched.ng-invalid]:border-red-500">
+              <button type="button" (click)="toggleEye(confirmPasswordInput)"
+                [attr.aria-label]="confirmPasswordInput.type == 'password' ? ('AUTH.SHOW_PASSWORD' | translate) : ('AUTH.HIDE_PASSWORD' | translate)"
+                class="absolute end-4 top-1/2 -translate-y-1/2 cursor-pointer text-[#1A1A1A]/60 hover:text-[#0F3D3E]">
+                <i [class]="confirmPasswordInput.type == 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'"></i>
+              </button>
+            </div>
+            @if (resetForm.get('rePassword')?.invalid && resetForm.get('rePassword')?.touched) {
+              <p class="mt-1 text-xs text-red-600">{{ 'AUTH.CONFIRM_PASSWORD_REQUIRED' | translate }}</p>
+            }
+          </div>
+
+          <button type="submit" class="w-full cursor-pointer rounded-lg bg-[#0F3D3E] py-3.5 font-semibold text-[#D4AF37] shadow-md transition hover:bg-[#1E6B5C] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/60">
+            {{ 'AUTH.RESET_PASSWORD' | translate }}
+          </button>
+        </form>
+      }
+
+      <!-- Server / client error -->
+      @if (errorMsg()) {
+        <div class="mt-5 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          {{ errorMsg() }}
+        </div>
+      }
+
+      <div class="mt-6 text-center">
+        <a routerLink="/login" class="inline-flex items-center gap-2 text-sm font-medium text-[#1E6B5C] hover:underline">
+          <i class="fa-solid fa-arrow-left rtl:rotate-180"></i> {{ 'AUTH.BACK_TO_SIGN_IN' | translate }}
+        </a>
+      </div>
+
+      <div class="mt-6 border-t border-[#E5DFD0] pt-6 text-center text-sm text-[#1A1A1A]/80">
+        {{ 'AUTH.REMEMBER_PASSWORD' | translate }}
+        <a routerLink="/login" class="font-semibold text-[#1E6B5C] hover:underline">{{ 'AUTH.SIGN_IN' | translate }}</a>
+      </div>
+    </div>
+  </div>
+</section>
